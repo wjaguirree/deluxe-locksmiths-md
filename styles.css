@@ -841,6 +841,42 @@ body.menu-open {
   font-size: 1.06em;
 }
 
+/* Tables inside blog and service prose: ink header with a gold rule, steel
+   hairlines, first column weighted as the row label. Scrolls sideways on
+   small screens instead of crushing the columns. */
+.prose table {
+  width: 100%;
+  margin-block: 1.6em;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  font-size: .96rem;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.prose th, .prose td { padding: .8rem 1rem; text-align: left; vertical-align: top; }
+.prose thead th {
+  background: var(--ink);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--gold);
+}
+.prose tbody td { color: var(--ink-2); border-top: 1px solid var(--line); }
+.prose tbody tr:first-child td { border-top: 0; }
+.prose tbody tr:nth-child(even) td { background: var(--paper); }
+.prose tbody td:first-child { color: var(--ink); font-weight: 650; }
+.prose th + th, .prose td + td { border-left: 1px solid var(--line); }
+.prose thead th + th { border-left-color: rgba(255,255,255,.14); }
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: .92rem; }
+  .prose th, .prose td { min-width: 9.5rem; padding: .7rem .8rem; }
+}
+
 /* Blog byline and dates — a reader deciding whether advice is current should
    not have to guess, and Article markup needs a visible date to match. */
 .post-meta {
